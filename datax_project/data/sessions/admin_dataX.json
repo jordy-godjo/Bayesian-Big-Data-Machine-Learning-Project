@@ -1,0 +1,86 @@
+{
+  "username": "admin_dataX",
+  "last_updated": "2026-04-05T01:40:17",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Donne moi 5 films français"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_akas      ta ON tb.tconst = ta.title_id\nWHERE  ta.region = 'FR'\nORDER BY tb.start_year DESC\nFETCH FIRST 5 ROWS ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne-moi les 5 pires films (les moins bien notés) ayant strictement plus de 30000 votes"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title, tr.num_votes, tr.average_rating \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_ratings    tr ON tb.tconst = tr.tconst\nWHERE  tr.num_votes > 30000 AND tr.average_rating < 3.0\nORDER BY tr.average_rating ASC\nFETCH FIRST 5 ROWS ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi 5 films Français"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_akas      ta ON tb.tconst = ta.title_id\nWHERE  ta.region = 'FR'\nORDER BY tb.start_year DESC\nFETCH FIRST 5 ROWS ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi les 10 films les mieux notés ayant plus de 50000 votes"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title, tr.num_votes, tr.average_rating \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_ratings    tr ON tb.tconst = tr.tconst\nWHERE  tr.num_votes > 50000\nORDER BY tr.average_rating DESC\nFETCH FIRST 10 ROWS ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi 5 films Français"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_akas      ta ON tb.tconst = ta.title_id\nWHERE  ta.region = 'FR'\nORDER BY tb.start_year DESC\nFETCH FIRST 5 ROWS ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi le film le mieux noté en 2024 avec plus de 10000 avis"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title, tr.num_votes, tr.average_rating \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_ratings    tr ON tb.tconst = tr.tconst\nWHERE  TRUNC(SYSDATE) <= ADD_MONTHS(tb.start_year, 12) AND tb.start_year >= 2024 AND tr.num_votes > 10000\nORDER BY tr.average_rating DESC\nFETCH FIRST 1 ROW ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi le film le mieux noté en 2024 avec plus de 10000 avis"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title, tr.num_votes, tr.average_rating \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_ratings    tr ON tb.tconst = tr.tconst\nWHERE  tb.start_year = 2024 AND tr.num_votes > 10000\nORDER BY tr.average_rating DESC\nFETCH FIRST 1 ROW ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi 5 films Français"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_akas      ta ON tb.tconst = ta.title_id\nWHERE  ta.region = 'FR'\nORDER BY tb.start_year DESC\nFETCH FIRST 5 ROWS ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi le film le mieux noté en 2025 avec plus de 10000 avis"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title, tr.num_votes, tr.average_rating \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_ratings    tr ON tb.tconst = tr.tconst\nWHERE  tb.start_year = 2025 AND tr.num_votes > 10000\nORDER BY tr.average_rating DESC\nFETCH FIRST 1 ROW ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne moi 5 films Français"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title \nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_akas      ta ON tb.tconst = ta.title_id\nWHERE  ta.region = 'FR'\nORDER BY tb.start_year DESC\nFETCH FIRST 5 ROWS ONLY;"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+ollama
+PyQt6
+oracledb
+python-dotenv

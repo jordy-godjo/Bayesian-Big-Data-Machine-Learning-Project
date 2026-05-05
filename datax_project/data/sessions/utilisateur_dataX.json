@@ -1,0 +1,22 @@
+{
+  "username": "utilisateur_dataX",
+  "last_updated": "2026-04-04T17:57:49",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Donne-moi les 5 pires films (les moins bien notés) ayant strictement plus de 30000 votes"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title, tr.num_votes, tr.average_rating\nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_ratings    tr ON tb.tconst = tr.tconst\nWHERE  tb.title_type = 'movie'\n  AND  tr.num_votes > 30000\nORDER BY tr.average_rating ASC\nFETCH FIRST 5 ROWS ONLY;"
+    },
+    {
+      "role": "user",
+      "content": "Donne-moi les 5 pires films (les moins bien notés) ayant strictement plus de 30000 votes"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT tb.primary_title, tr.num_votes, tr.average_rating\nFROM   admin_dataX.title_basics     tb\nJOIN   admin_dataX.title_ratings    tr ON tb.tconst = tr.tconst\nWHERE  tb.title_type = 'movie'\n  AND  tr.num_votes > 30000\nORDER BY tr.average_rating ASC\nFETCH FIRST 5 ROWS ONLY;"
+    }
+  ]
+}
